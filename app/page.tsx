@@ -1,19 +1,28 @@
-import { Button } from "@/components/ui/button"
+import { ScheduleDashboard } from "@/components/dashboard/schedule-dashboard"
+import {
+  getScheduleData,
+  getScheduleSheetUrl,
+} from "@/lib/sheets/fetch-schedule"
+import { getReferenceDateIso } from "@/lib/schedule/reference-date"
 
-export default function Page() {
+function getRevalidateSeconds(): number {
+  const raw = process.env.SCHEDULE_REVALIDATE_SECONDS
+  const parsed = raw ? Number.parseInt(raw, 10) : 300
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 300
+}
+
+export default async function Page() {
+  const { events, fetchedAt, error } = await getScheduleData()
+  const referenceDateIso = getReferenceDateIso()
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <ScheduleDashboard
+      events={events}
+      referenceDateIso={referenceDateIso}
+      fetchedAt={fetchedAt}
+      revalidateSeconds={getRevalidateSeconds()}
+      sheetUrl={getScheduleSheetUrl()}
+      error={error}
+    />
   )
 }
