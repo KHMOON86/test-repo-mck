@@ -3,7 +3,7 @@ import type { ScheduleFetchResult } from "@/lib/schedule/types"
 import { parseScheduleCsv } from "./parse-csv"
 
 const DEFAULT_CSV_URL =
-  "https://docs.google.com/spreadsheets/d/1P--wtuvsTjwTc4ry_fk7GSQmgqqXL9QSUF0ZHNBtw24/export?format=csv&gid=0"
+  "https://docs.google.com/spreadsheets/d/1uEOaHP4TMjvpUTFvW61_wNXUZNA5Y6SA4ELwwNBR7qo/export?format=csv&gid=0"
 
 function getRevalidateSeconds(): number {
   const raw = process.env.SCHEDULE_REVALIDATE_SECONDS
@@ -18,7 +18,7 @@ export function getScheduleCsvUrl(): string {
 export function getScheduleSheetUrl(): string {
   return (
     process.env.SCHEDULE_SHEET_URL ??
-    "https://docs.google.com/spreadsheets/d/1P--wtuvsTjwTc4ry_fk7GSQmgqqXL9QSUF0ZHNBtw24/edit?gid=0"
+    "https://docs.google.com/spreadsheets/d/1uEOaHP4TMjvpUTFvW61_wNXUZNA5Y6SA4ELwwNBR7qo/edit?gid=0"
   )
 }
 
